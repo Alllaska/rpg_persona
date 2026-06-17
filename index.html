@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RPG Persona</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="avatar-panel" aria-label="Персонаж">
+        <div class="topbar">
+          <div>
+            <p class="label">RPG Persona</p>
+            <h1>Аляска</h1>
+          </div>
+          <div class="level-chip">LVL <strong id="levelValue">7</strong></div>
+        </div>
+
+        <div class="avatar-stage">
+          <div class="status-orbit orbit-health">HP <span id="hpValue">82</span></div>
+          <div class="status-orbit orbit-money">₽ <span id="moneyState">OK</span></div>
+          <img src="assets/avatar-character.png" alt="Аватар персонажа в полный рост" />
+          <div class="floor-shadow" aria-hidden="true"></div>
+        </div>
+
+        <div class="class-card">
+          <div>
+            <p class="label">Основной класс</p>
+            <h2 id="className">Программист</h2>
+          </div>
+          <p id="classDesc">Сильный интеллект, средняя выносливость, высокий риск сидячего урона.</p>
+        </div>
+      </section>
+
+      <section class="dashboard" aria-label="Жизненная информация">
+        <header class="dashboard-header">
+          <div>
+            <p class="label">Панель жизни</p>
+            <h2>Состояние персонажа</h2>
+          </div>
+          <button class="ghost-button" id="resetButton" type="button">Сбросить</button>
+        </header>
+
+        <nav class="tabs" aria-label="Разделы">
+          <button class="tab active" data-tab="health" type="button">Здоровье</button>
+          <button class="tab" data-tab="finance" type="button">Финансы</button>
+          <button class="tab" data-tab="plans" type="button">Планы</button>
+          <button class="tab" data-tab="class" type="button">Класс</button>
+        </nav>
+
+        <section class="tab-panel active" id="health">
+          <div class="metrics-grid">
+            <article class="metric-card">
+              <span>Сон</span>
+              <strong><input data-metric="sleep" type="number" min="0" max="12" step="0.5" value="7" /> ч</strong>
+            </article>
+            <article class="metric-card">
+              <span>Шаги</span>
+              <strong><input data-metric="steps" type="number" min="0" step="500" value="8200" /></strong>
+            </article>
+            <article class="metric-card">
+              <span>Тренировки</span>
+              <strong><input data-metric="workouts" type="number" min="0" max="14" value="3" /> / нед</strong>
+            </article>
+            <article class="metric-card">
+              <span>Чекап</span>
+              <strong><input data-metric="checkup" type="number" min="0" max="60" value="8" /> мес</strong>
+            </article>
+          </div>
+
+          <div class="split">
+            <article class="panel">
+              <h3>Питание</h3>
+              <textarea data-field="nutrition" rows="4">Белок есть почти каждый день, сладкое иногда, воды мало.</textarea>
+            </article>
+            <article class="panel">
+              <h3>Идеи для здоровья</h3>
+              <ul class="clean-list">
+                <li>Добавить воду как ежедневный ресурс.</li>
+                <li>Считать усталость по сну и нагрузке.</li>
+                <li>Напоминать о чекапе, стоматологе и анализах.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="finance">
+          <div class="metrics-grid">
+            <article class="metric-card">
+              <span>На карте</span>
+              <strong><input data-money="cash" type="number" min="0" value="74000" /> ₽</strong>
+            </article>
+            <article class="metric-card">
+              <span>Долги</span>
+              <strong><input data-money="debt" type="number" min="0" value="18000" /> ₽</strong>
+            </article>
+            <article class="metric-card">
+              <span>Платежи</span>
+              <strong><input data-money="monthly" type="number" min="0" value="32000" /> ₽</strong>
+            </article>
+            <article class="metric-card">
+              <span>Статус</span>
+              <strong id="financeStatus">Стабильно</strong>
+            </article>
+          </div>
+
+          <article class="panel calculator">
+            <h3>Мини-калькулятор трат</h3>
+            <div class="calc-row">
+              <input id="expenseName" type="text" placeholder="Например: кофе" />
+              <input id="expenseAmount" type="number" min="0" placeholder="₽" />
+              <button id="addExpense" type="button">Добавить</button>
+            </div>
+            <div class="expense-list" id="expenseList"></div>
+          </article>
+        </section>
+
+        <section class="tab-panel" id="plans">
+          <div class="quest-board">
+            <article class="quest-card">
+              <input type="checkbox" class="quest" data-xp="20" id="q1" />
+              <label for="q1">Пройти 8000 шагов</label>
+              <span>+20 XP</span>
+            </article>
+            <article class="quest-card">
+              <input type="checkbox" class="quest" data-xp="35" id="q2" />
+              <label for="q2">Почасовой блок кодинга</label>
+              <span>+35 XP</span>
+            </article>
+            <article class="quest-card">
+              <input type="checkbox" class="quest" data-xp="25" id="q3" />
+              <label for="q3">Не заказать доставку</label>
+              <span>+25 XP</span>
+            </article>
+            <article class="quest-card">
+              <input type="checkbox" class="quest" data-xp="40" id="q4" />
+              <label for="q4">Разобрать одну жизненную проблему</label>
+              <span>+40 XP</span>
+            </article>
+          </div>
+
+          <div class="split">
+            <article class="panel">
+              <h3>Ближайшие планы</h3>
+              <textarea data-field="shortPlans" rows="5">Собрать MVP, настроить финансы, вернуть регулярные тренировки.</textarea>
+            </article>
+            <article class="panel">
+              <h3>Большие цели</h3>
+              <textarea data-field="longPlans" rows="5">Стать сильнее как разработчик, закрыть долги, сделать полезный личный продукт.</textarea>
+            </article>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="class">
+          <div class="class-picker">
+            <button class="class-option active" data-class="Программист" type="button">Программист</button>
+            <button class="class-option" data-class="Аналитик" type="button">Аналитик</button>
+            <button class="class-option" data-class="Спортсмен" type="button">Спортсмен</button>
+            <button class="class-option" data-class="Кассир в пиццерии" type="button">Кассир</button>
+          </div>
+
+          <div class="skills">
+            <div class="skill-row"><span>Интеллект</span><meter min="0" max="100" value="82"></meter></div>
+            <div class="skill-row"><span>Дисциплина</span><meter min="0" max="100" value="64"></meter></div>
+            <div class="skill-row"><span>Выносливость</span><meter min="0" max="100" value="58"></meter></div>
+            <div class="skill-row"><span>Финансовая защита</span><meter min="0" max="100" value="46"></meter></div>
+          </div>
+
+          <article class="panel">
+            <h3>Следующий уровень</h3>
+            <p id="xpText">0 / 100 XP. Выполняй квесты, чтобы прокачивать персонажа.</p>
+            <div class="xp-bar"><span id="xpBar"></span></div>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script src="scripts/app.js"></script>
+  </body>
+</html>
